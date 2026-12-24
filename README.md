@@ -1,4 +1,4 @@
-<h1 align="center">[AAAI] UMP-CAD</h1>
+<h1 align="center">[AAAI 2027] UMP-CAD</h1>
 
 <h3 align="center">Uncertainty-Aware Multimodal Probabilistic Modeling<br>for Text-to-CAD Retrieval</h3>
 
