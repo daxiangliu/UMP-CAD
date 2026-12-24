@@ -19,92 +19,24 @@
 <p align="center"><sup>*</sup> Corresponding author: Honghu Pan</p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/AAAI-Accepted-245edb" alt="Accepted at AAAI">
+  <img src="https://img.shields.io/badge/AAAI_2027-Accepted-245edb" alt="Accepted at AAAI 2027">
   <img src="https://img.shields.io/badge/Python-3.9-3776AB?logo=python&logoColor=white" alt="Python 3.9">
   <img src="https://img.shields.io/badge/PyTorch-2.2.1-EE4C2C?logo=pytorch&logoColor=white" alt="PyTorch 2.2.1">
 </p>
 
-<p align="center"><b>Paper</b> · To be released &nbsp;&nbsp; | &nbsp;&nbsp; <a href="https://daxiangliu.github.io/ump-cad/">Project page</a></p>
+<p align="center"><b>Paper</b> · To be released &nbsp;&nbsp; | &nbsp;&nbsp; <a href="https://daxiangliu.github.io/ump-cad/">🌐 Project page</a> &nbsp;&nbsp; | &nbsp;&nbsp; <a href="https://huggingface.co/daxiangliu/UMP-CAD">🤗 Model weights</a></p>
 
+UMP-CAD retrieves CAD models from natural-language descriptions by combining construction sequences and geometric point clouds with explicit uncertainty modeling. Accepted at **AAAI 2027**.
 
+[Overview](#overview) · [Installation](#installation) · [Data preparation](#data-preparation) · [Training](#training) · [Evaluation](#evaluation) · [Citation](#citation)
 
-This repository provides the official PyTorch implementation of **UMP-CAD**, accepted at **AAAI**. Given a natural-language description, UMP-CAD retrieves CAD models by combining their **construction sequences** and **geometric point clouds** with explicit uncertainty modeling.
-
-<p align="center">
-  <img src="images/motivation.webp" alt="Figure 1: motivation for uncertainty-aware Text-to-CAD retrieval" width="720">
-</p>
-
-> **Figure 1.** Deterministic versus uncertainty-aware Text-to-CAD retrieval. Gaussian embeddings capture ambiguity, and reliability-guided fusion accounts for differences between CAD representations.
-
-[Method](#method) · [Results](#results) · [Analysis](#analysis) · [Installation](#installation) · [Data preparation](#data-preparation) · [Training](#training) · [Evaluation](#evaluation) · [Citation](#citation)
-
-## Method
-
-UMP-CAD connects three components:
-
-- **MGUM — Modality-Specific Gaussian Uncertainty Modeling.** Represent text, CAD sequences, and point clouds as Gaussian embeddings with learned means and variances.
-- **RGMF — Reliability-Guided Multimodal Fusion.** Combine CAD representations through reliability-weighted moment matching, accounting for within-modality uncertainty and cross-modality disagreement.
-- **UDAL — Uncertainty-Driven Adaptive Alignment Learning.** Adapt cross-modal alignment to sample reliability and calibrate uncertainty with retrieval errors.
+## Overview
 
 <p align="center">
-  <img src="images/framework.webp" alt="UMP-CAD framework with MGUM, RGMF, and UDAL" width="100%">
+  <img src="images/framework.webp" alt="UMP-CAD framework: Gaussian uncertainty modeling, reliability-guided fusion, and adaptive alignment" width="100%">
 </p>
 
-> **Figure 2.** The UMP-CAD framework: modality-specific Gaussian uncertainty modeling, reliability-guided multimodal fusion, and uncertainty-driven adaptive alignment learning.
-
-The model and fusion are implemented in [`models/text2cad.py`](models/text2cad.py); the objectives and Gaussian retrieval similarity are in [`models/loss.py`](models/loss.py).
-
-## Results
-
-### Benchmark comparison
-
-<p align="center">
-  <img src="images/table-1.webp" alt="Table 1: complete retrieval comparison on Text2CAD and CADTranslator" width="100%">
-</p>
-
-> **Table 1.** Comparison with existing methods on Text2CAD and CADTranslator, reproduced from the paper. Recall values are percentages; MedR is median rank (lower is better). Rsum = R@1 + R@5 + R@10.
-
-### Qualitative retrieval results
-
-<p align="center">
-  <img src="images/qualitative.webp" alt="Figure 3: Top-5 retrieval results for RMARN and UMP-CAD" width="100%">
-</p>
-
-> **Figure 3.** RMARN (top, point-cloud input) and UMP-CAD (bottom, sequence and point-cloud inputs). Both rows show retrieved CAD models. Green, orange, and red boxes denote correct, partially matched, and incorrect retrievals.
-
-## Analysis
-
-### CAD representations
-
-<p align="center">
-  <img src="images/table-2.webp" alt="Table 2: deterministic and uncertainty-aware CAD representations on Text2CAD" width="620">
-</p>
-
-> **Table 2.** Checkmarks indicate sequence (Seq.) and point-cloud (PC) inputs. The multimodal rows compare complete configurations; the final row is the complete UMP-CAD model.
-
-### Component ablations
-
-<p align="center">
-  <img src="images/table-3.webp" alt="Table 3: RGMF and UDAL component ablations on Text2CAD and CADTranslator" width="100%">
-</p>
-
-> **Table 3.** Progressive component ablations under the common MGUM framework. The final row is the complete UMP-CAD configuration.
-
-### Auxiliary alignment weights
-
-<p align="center">
-  <img src="images/table-4.webp" alt="Table 4: auxiliary alignment weight analysis on Text2CAD" width="620">
-</p>
-
-> **Table 4.** The default auxiliary alignment weights (0.5, 0.5) achieve the highest evaluated R@1 and Rsum.
-
-### Uncertainty temperature
-
-<p align="center">
-  <img src="images/temperature.webp" alt="Figure 4: sensitivity to uncertainty temperature on Text2CAD" width="620">
-</p>
-
-> **Figure 4.** Sensitivity to uncertainty temperature on Text2CAD. The best evaluated temperature is 0.7.
+For the full method description, benchmark comparisons, retrieval examples, ablations, and parameter analyses, visit the [project page](https://daxiangliu.github.io/ump-cad/).
 
 ## Installation
 
