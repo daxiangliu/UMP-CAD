@@ -9,7 +9,14 @@
   Honghu Pan<sup>4,*</sup>
 </p>
 
-<p align="center"><sup>*</sup> Corresponding author</p>
+<p align="center">
+  <sup>1</sup> College of Computer Science and Software Engineering, Shenzhen University, Shenzhen, China<br>
+  <sup>2</sup> Intelligent Computing Center, Shenzhen University<br>
+  <sup>3</sup> Faculty of Science and Technology, University of Macau, Macau, China<br>
+  <sup>4</sup> School of Artificial Intelligence and Robotics, Hunan University, Changsha, China
+</p>
+
+<p align="center"><sup>*</sup> Corresponding author: Honghu Pan</p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/AAAI-Accepted-245edb" alt="Accepted at AAAI">
@@ -19,15 +26,7 @@
 
 <p align="center"><b>Paper</b> · To be released &nbsp;&nbsp; | &nbsp;&nbsp; <b>Project page</b> · Coming soon</p>
 
-<details>
-<summary>Author affiliations</summary>
 
-1. College of Computer Science and Software Engineering, Shenzhen University, Shenzhen, China
-2. Intelligent Computing Center, Shenzhen University
-3. Faculty of Science and Technology, University of Macau, Macau, China
-4. School of Artificial Intelligence and Robotics, Hunan University, Changsha, China
-
-</details>
 
 This repository provides the official PyTorch implementation of **UMP-CAD**, accepted at **AAAI**. Given a natural-language description, UMP-CAD retrieves CAD models by combining their **construction sequences** and **geometric point clouds** with explicit uncertainty modeling.
 
